@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komposisi & Percampuran Warna - Seni Rupa Kelas 3</title>
+  <style>
+    :root {
+      --bg: #fff9ec;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --accent: #f97316;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.98;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .color-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch {
+      height: 76px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .color-card-body {
+      padding: 10px 12px;
+    }
+
+    .color-card-body h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .color-card-body p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* Lab Pencampur Warna */
+    .mixer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mixer-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mixer-slot label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    select, input[type="text"], input[type="url"] {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      min-width: 150px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.93;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .mix-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mix-preview {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .canvas-area {
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+    }
+
+    svg#coloring-canvas {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      touch-action: manipulation;
+    }
+
+    .svg-part {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .svg-part:hover {
+      opacity: 0.85;
+    }
+
+    /* Kuis */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .sheet-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .link-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #15803d;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    code.snippet {
+      display: block;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🎨 Komposisi & Percampuran Warna</h1>
+      <p>Seni Rupa Kelas 3 SD • Capaian Pembelajaran: Memahami Percampuran Warna</p>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Menu Pembelajaran">
+      <button class="tab-btn active" onclick="openTab('belajar', this)">1. Belajar Warna</button>
+      <button class="tab-btn" onclick="openTab('lab', this)">2. Lab Campur Cat</button>
+      <button class="tab-btn" onclick="openTab('kuis', this)">3. Kuis Seru</button>
+      <button class="tab-btn" onclick="openTab('rekap', this)">4. Google Spreadsheet</button>
+    </nav>
+
+    <!-- TAB 1: BELAJAR WARNA -->
+    <section id="belajar" class="panel active">
+      <h2 class="section-title">Mengenal Jenis-Jenis Warna</h2>
+      <p class="section-desc">Klik salah satu kartu warna di bawah ini untuk melihat penjelasan singkatnya.</p>
+
+      <div class="color-grid">
+        <div class="color-card" onclick="showColorDetail('Warna Primer', 'Merah, Kuning, dan Biru adalah warna pokok/dasar yang tidak bisa dibuat dari campuran warna lain, tetapi dapat membentuk warna sekunder.')">
+          <div class="swatch" style="background: linear-gradient(90deg, #ef4444, #facc15, #3b82f6);">PRIMER</div>
+          <div class="color-card-body">
+            <h3>Merah, Kuning, Biru</h3>
+            <p>Warna dasar/pokok untuk mencampur warna baru.</p>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="showColorDetail('Warna Sekunder', 'Oranye (Merah + Kuning), Hijau (Kuning + Biru), dan Ungu (Merah + Biru) adalah warna sekunder hasil percampuran dua warna primer.')">
+          <div class="swatch" style="background: linear-gradient(90deg, #f97316, #22c55e, #a855f7);">SEKUNDER</div>
+          <div class="color-card-body">
+            <h3>Oranye, Hijau, Ungu</h3>
+            <p>Hasil campuran dua warna primer.</p>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="showColorDetail('Warna Netral (Terang & Gelap)', 'Putih membuat warna menjadi lebih terang/muda, sedangkan Hitam membuat warna menjadi lebih gelap/tua dalam komposisi karya seni rupa.')">
+          <div class="swatch" style="background: linear-gradient(90deg, #f8fafc, #475569, #0f172a);">NETRAL</div>
+          <div class="color-card-body">
+            <h3>Putih & Hitam</h3>
+            <p>Mengatur kesan terang dan gelap pada komposisi.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="color-detail-box" class="info-box">
+        <strong>Tips Komposisi Warna:</strong> Gabungkan warna hangat (merah, oranye, kuning) dan warna sejuk/dingin (biru, hijau, ungu) agar karya gambar tampak hidup dan seimbang.
+      </div>
+    </section>
+
+    <!-- TAB 2: LAB PENCAMPUR WARNA -->
+    <section id="lab" class="panel">
+      <h2 class="section-title">Laboratorium Pencampur Warna</h2>
+      <p class="section-desc">Pilih dua warna cat, tekan <strong>Aduk Warna</strong>, lalu warnai gambar rumah di bawah ini!</p>
+
+      <div class="mixer-controls">
+        <div class="mixer-slot">
+          <label for="color1">Warna Pertama</label>
+          <select id="color1">
+            <option value="merah">Merah</option>
+            <option value="kuning">Kuning</option>
+            <option value="biru">Biru</option>
+            <option value="putih">Putih</option>
+            <option value="hitam">Hitam</option>
+          </select>
+        </div>
+
+        <div class="mixer-slot">
+          <label for="color2">Warna Kedua</label>
+          <select id="color2">
+            <option value="kuning">Kuning</option>
+            <option value="merah">Merah</option>
+            <option value="biru">Biru</option>
+            <option value="putih">Putih</option>
+            <option value="hitam">Hitam</option>
+          </select>
+        </div>
+
+        <div class="mixer-slot" style="padding-top: 18px;">
+          <button class="btn" onclick="mixColors()">Aduk Warna</button>
+        </div>
+      </div>
+
+      <div class="mix-result">
+        <div id="mix-circle" class="mix-preview" style="background-color: #f97316;"></div>
+        <div>
+          <h3 id="mix-title">Hasil: Oranye (Warna Sekunder)</h3>
+          <p id="mix-desc" style="font-size: 0.9rem; color: var(--muted); margin-top: 4px;">
+            Merah + Kuning menghasilkan warna Oranye yang hangat seperti buah jeruk.
+          </p>
+        </div>
+      </div>
+
+      <div class="canvas-area">
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">Kanvas Latihan Komposisi Warna (Klik bagian gambar)</h3>
+        <div class="canvas-toolbar">
+          <span style="font-size: 0.85rem; font-weight: 700;">Kuas aktif:</span>
+          <button class="mini-swatch-btn" style="background: #ef4444;" title="Merah" onclick="setBrush('#ef4444')"></button>
+          <button class="mini-swatch-btn" style="background: #facc15;" title="Kuning" onclick="setBrush('#facc15')"></button>
+          <button class="mini-swatch-btn" style="background: #3b82f6;" title="Biru" onclick="setBrush('#3b82f6')"></button>
+          <button class="mini-swatch-btn" style="background: #f97316;" title="Oranye" onclick="setBrush('#f97316')"></button>
+          <button class="mini-swatch-btn" style="background: #22c55e;" title="Hijau" onclick="setBrush('#22c55e')"></button>
+          <button class="mini-swatch-btn" style="background: #a855f7;" title="Ungu" onclick="setBrush('#a855f7')"></button>
+          <button id="active-mixed-brush" class="mini-swatch-btn" style="background: #f97316; outline: 3px solid #1e293b;" title="Hasil Campuran" onclick="setBrush(currentMixedHex)"></button>
+          <button class="btn btn-secondary" style="padding: 7px 12px; font-size: 0.82rem;" onclick="resetCanvas()">Bersihkan</button>
+        </div>
+
+        <svg id="coloring-canvas" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Langit -->
+          <rect id="part-sky" class="svg-part" x="0" y="0" width="400" height="200" fill="#e0f2fe" onclick="paintPart(this)" />
+          <!-- Matahari -->
+          <circle id="part-sun" class="svg-part" cx="330" cy="55" r="28" fill="#fef08a" stroke="#475569" stroke-width="2" onclick="paintPart(this)" />
+          <!-- Tanah / Rumput -->
+          <rect id="part-ground" class="svg-part" x="0" y="200" width="400" height="60" fill="#dcfce7" onclick="paintPart(this)" />
+          <!-- Atap Rumah -->
+          <polygon id="part-roof" class="svg-part" points="90,125 185,60 280,125" fill="#fecaca" stroke="#334155" stroke-width="2.5" onclick="paintPart(this)" />
+          <!-- Dinding Rumah -->
+          <rect id="part-wall" class="svg-part" x="110" y="125" width="150" height="80" fill="#ffffff" stroke="#334155" stroke-width="2.5" onclick="paintPart(this)" />
+          <!-- Pintu -->
+          <rect id="part-door" class="svg-part" x="168" y="152" width="34" height="53" fill="#fde68a" stroke="#334155" stroke-width="2" onclick="paintPart(this)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- TAB 3: KUIS SERU -->
+    <section id="kuis" class="panel">
+      <h2 class="section-title">Kuis Percampuran Warna</h2>
+      <p class="section-desc">Jawab 5 pertanyaan berikut untuk menguji pemahaman komposisi warna.</p>
+
+      <div class="quiz-meta">
+        <input type="text" id="student-name" placeholder="Ketik Nama Siswa..." />
+        <button class="btn btn-success" onclick="calculateScore()">Hitung Skor Akhir</button>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <div id="quiz-summary" class="info-box" style="display: none; margin-top: 12px;"></div>
+    </section>
+
+    <!-- TAB 4: REKAP GOOGLE SPREADSHEET -->
+    <section id="rekap" class="panel">
+      <h2 class="section-title">Kirim & Rekap ke Google Spreadsheet</h2>
+      <p class="section-desc">Hubungkan hasil kuis siswa ke Google Spreadsheet rekap nilai kelas.</p>
+
+      <div class="sheet-box">
+        <label for="sheet-url" style="font-weight: 700; display: block; margin-bottom: 6px;">
+          Tautan Google Spreadsheet Rekap Nilai:
+        </label>
+        <div class="row-flex">
+          <input
+            type="url"
+            id="sheet-url"
+            style="flex: 1; min-width: 240px;"
+            value="https://docs.google.com/spreadsheets/d/1mUhYrn4iNNuNY7Y-D6wagekxARpajZdxiRDZs_VR9Xk/edit"
+            onchange="saveSheetUrl()"
+          />
+          <a id="open-sheet-link" class="link-btn" href="https://docs.google.com/spreadsheets/d/1mUhYrn4iNNuNY7Y-D6wagekxARpajZdxiRDZs_VR9Xk/edit" target="_blank" rel="noopener">
+            Buka Google Spreadsheet
+          </a>
+        </div>
+
+        <div class="row-flex">
+          <button class="btn btn-secondary" onclick="copyRowForSheet()">Salin Baris Hasil Kuis</button>
+          <span id="copy-status" style="font-size: 0.88rem; color: var(--success); font-weight: 600;"></span>
+        </div>
+
+        <code class="snippet" id="row-preview">Tanggal | Nama Siswa | Kelas | Skor | Predikat</code>
+
+        <p style="font-size: 0.86rem; color: var(--muted); line-height: 1.5; margin-top: 8px;">
+          <strong>Cara pakai cepat:</strong> Setelah siswa selesai kuis di Tab 3, klik <em>Salin Baris Hasil Kuis</em>, buka Google Spreadsheet melalui tombol di atas, lalu tempel (<em>Paste</em> / Ctrl+V) pada baris kosong.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MIX_TABLE = {
+      "biru+merah": { hex: "#9333ea", name: "Ungu", desc: "Biru + Merah menghasilkan warna Ungu (warna sekunder)." },
+      "kuning+merah": { hex: "#f97316", name: "Oranye", desc: "Kuning + Merah menghasilkan warna Oranye (warna sekunder)." },
+      "biru+kuning": { hex: "#16a34a", name: "Hijau", desc: "Biru + Kuning menghasilkan warna Hijau (warna sekunder)." },
+      "merah+putih": { hex: "#fda4af", name: "Merah Muda (Pink)", desc: "Merah + Putih menghasilkan warna Merah Muda yang lebih cerah." },
+      "kuning+putih": { hex: "#fef08a", name: "Kuning Muda", desc: "Kuning + Putih menghasilkan warna Kuning Muda yang lembut." },
+      "biru+putih": { hex: "#93c5fd", name: "Biru Muda", desc: "Biru + Putih menghasilkan warna Biru Muda seperti langit cerah." },
+      "merah+hitam": { hex: "#7f1d1d", name: "Merah Tua (Marun)", desc: "Merah + Hitam menghasilkan warna Merah Tua yang lebih gelap." },
+      "kuning+hitam": { hex: "#854d0e", name: "Kuning Kecokelatan / Zaitun Tua", desc: "Kuning + Hitam menghasilkan warna yang lebih gelap dan teduh." },
+      "biru+hitam": { hex: "#1e3a8a", name: "Biru Tua (Navy)", desc: "Biru + Hitam menghasilkan warna Biru Tua yang dalam." }
+    };
+
+    const QUESTIONS = [
+      {
+        q: "1. Warna Merah dicampur dengan warna Kuning akan menjadi warna...",
+        opts: ["Hijau", "Oranye", "Ungu"],
+        ans: 1,
+        exp: "Merah + Kuning = Oranye."
+      },
+      {
+        q: "2. Manakah yang termasuk kelompok warna primer?",
+        opts: ["Merah, Kuning, Biru", "Hijau, Oranye, Ungu", "Hitam, Abu-abu, Cokelat"],
+        ans: 0,
+        exp: "Warna primer adalah Merah, Kuning, dan Biru."
+      },
+      {
+        q: "3. Warna Biru dicampur dengan warna Kuning menghasilkan warna...",
+        opts: ["Ungu", "Oranye", "Hijau"],
+        ans: 2,
+        exp: "Biru + Kuning = Hijau."
+      },
+      {
+        q: "4. Warna Merah dicampur dengan warna Biru akan membentuk warna...",
+        opts: ["Ungu", "Hijau", "Kuning Muda"],
+        ans: 0,
+        exp: "Merah + Biru = Ungu."
+      },
+      {
+        q: "5. Jika kita menambahkan warna Putih ke dalam warna Biru, hasilnya menjadi...",
+        opts: ["Biru Muda", "Hitam", "Jingga"],
+        ans: 0,
+        exp: "Penambahan warna Putih membuat warna tampak lebih terang/muda."
+      }
+    ];
+
+    let currentMixedHex = "#f97316";
+    let activeBrushColor = "#f97316";
+    let userAnswers = Array(QUESTIONS.length).fill(null);
+    let lastScore = 0;
+
+    function openTab(tabId, btnEl) {
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function showColorDetail(title, text) {
+      document.getElementById("color-detail-box").innerHTML = `<strong>${title}:</strong> ${text}`;
+    }
+
+    function mixColors() {
+      const c1 = document.getElementById("color1").value;
+      const c2 = document.getElementById("color2").value;
+
+      if (c1 === c2) {
+        const singleMap = {
+          merah: "#ef4444",
+          kuning: "#facc15",
+          biru: "#3b82f6",
+          putih: "#f8fafc",
+          hitam: "#0f172a"
+        };
+        currentMixedHex = singleMap[c1];
+        document.getElementById("mix-circle").style.backgroundColor = currentMixedHex;
+        document.getElementById("mix-title").textContent = `Hasil: Tetap ${c1.charAt(0).toUpperCase() + c1.slice(1)}`;
+        document.getElementById("mix-desc").textContent = "Mencampur warna yang sama tidak menghasilkan warna baru.";
+      } else {
+        const key = [c1, c2].sort().join("+");
+        const found = MIX_TABLE[key] || {
+          hex: "#64748b",
+          name: "Campuran Warna",
+          desc: `Campuran ${c1} dan ${c2} menghasilkan warna baru.`
+        };
+        currentMixedHex = found.hex;
+        document.getElementById("mix-circle").style.backgroundColor = found.hex;
+        document.getElementById("mix-title").textContent = `Hasil: ${found.name}`;
+        document.getElementById("mix-desc").textContent = found.desc;
+      }
+
+      const mixedBtn = document.getElementById("active-mixed-brush");
+      mixedBtn.style.backgroundColor = currentMixedHex;
+      setBrush(currentMixedHex);
+    }
+
+    function setBrush(hex) {
+      activeBrushColor = hex;
+      document.querySelectorAll(".mini-swatch-btn").forEach((btn) => {
+        btn.style.outline = "none";
+      });
+      if (hex === currentMixedHex) {
+        document.getElementById("active-mixed-brush").style.outline = "3px solid #1e293b";
+      }
+    }
+
+    function paintPart(el) {
+      el.setAttribute("fill", activeBrushColor);
+    }
+
+    function resetCanvas() {
+      const defaults = {
+        "part-sky": "#e0f2fe",
+        "part-sun": "#fef08a",
+        "part-ground": "#dcfce7",
+        "part-roof": "#fecaca",
+        "part-wall": "#ffffff",
+        "part-door": "#fde68a"
+      };
+      Object.entries(defaults).forEach(([id, color]) => {
+        const node = document.getElementById(id);
+        if (node) node.setAttribute("fill", color);
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+      QUESTIONS.forEach((item, qIdx) => {
+        const box = document.createElement("div");
+        box.className = "question-box";
+        box.innerHTML = `<p style="font-weight: 700;">${item.q}</p>`;
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options-list";
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = optText;
+          btn.onclick = () => selectAnswer(qIdx, oIdx, box, optsDiv);
+          if (userAnswers[qIdx] !== null) {
+            if (oIdx === item.ans) btn.classList.add("correct");
+            else if (oIdx === userAnswers[qIdx]) btn.classList.add("wrong");
+          }
+          optsDiv.appendChild(btn);
+        });
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        if (userAnswers[qIdx] !== null) {
+          fb.textContent = userAnswers[qIdx] === item.ans ? `Benar! ${item.exp}` : `Kurang tepat. ${item.exp}`;
+        }
+
+        box.appendChild(optsDiv);
+        box.appendChild(fb);
+        container.appendChild(box);
+      });
+    }
+
+    function selectAnswer(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function calculateScore() {
+      const name = document.getElementById("student-name").value.trim() || "Siswa Kelas 3";
+      let correctCount = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === q.ans) correctCount++;
+      });
+      lastScore = Math.round((correctCount / QUESTIONS.length) * 100);
+      const predicate = lastScore >= 80 ? "Sangat Baik" : lastScore >= 60 ? "Baik" : "Perlu Latihan";
+
+      const summary = document.getElementById("quiz-summary");
+      summary.style.display = "block";
+      summary.innerHTML = `<strong>Nama:</strong> ${name} | <strong>Benar:</strong> ${correctCount}/${QUESTIONS.length} | <strong>Skor:</strong> ${lastScore} (${predicate})`;
+
+      const today = new Date().toLocaleDateString("id-ID");
+      document.getElementById("row-preview").textContent = `${today}\t${name}\tKelas 3\t${lastScore}\t${predicate}`;
+    }
+
+    function saveSheetUrl() {
+      const url = document.getElementById("sheet-url").value.trim();
+      if (url) {
+        localStorage.setItem("kelas3_seni_rupa_sheet_url", url);
+        document.getElementById("open-sheet-link").href = url;
+      }
+    }
+
+    function copyRowForSheet() {
+      calculateScore();
+      const textToCopy = document.getElementById("row-preview").textContent;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        document.getElementById("copy-status").textContent = "Tersalin! Silakan tempel di Google Spreadsheet.";
+      }).catch(() => {
+        document.getElementById("copy-status").textContent = "Salin manual baris pada kotak hitam di atas.";
+      });
+    }
+
+    // Inisialisasi awal
+    const savedUrl = localStorage.getItem("kelas3_seni_rupa_sheet_url");
+    if (savedUrl) {
+      document.getElementById("sheet-url").value = savedUrl;
+      document.getElementById("open-sheet-link").href = savedUrl;
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
